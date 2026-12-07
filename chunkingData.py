@@ -1,7 +1,7 @@
 # Load documents
 import pickle
 from dotenv import load_dotenv
-
+import os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from dataFixing import load_documents
 
@@ -14,10 +14,10 @@ documents=load_documents()
 
 
 
-# Chunking
+#  Chunking
 def get_chunks(documents):
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=1000,
+        chunk_size=500,
         chunk_overlap=200,
         separators=[
             "\n\n",
@@ -32,14 +32,20 @@ def get_chunks(documents):
     return chunks
 
 
-chunks=get_chunks(documents)
-# print(f"Total Chunks: {len(chunks)}")
-# print("\n chunks created successfully")
-# print(chunks[0].page_content)
+chunks = get_chunks(documents)
 
-# print("task 3 done!")
+print(f"Total Chunks: {len(chunks)}")
+print("\nChunks created successfully")
+print("Task 3 done!")
 
+#import os
+import pickle
+
+# Create data folder
+os.makedirs("data", exist_ok=True)
+
+# Save chunks
 with open("data/chunks.pkl", "wb") as f:
     pickle.dump(chunks, f)
 
-# print("✅ Chunks saved successfully to data/chunks.pkl")
+print("Chunks saved successfully!")

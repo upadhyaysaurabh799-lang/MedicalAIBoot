@@ -1,56 +1,98 @@
+
+import os
 import pickle
-from langchain_huggingface import HuggingFaceEmbeddings
+
 from dotenv import load_dotenv
-import pandas as pd
-from dataFixing import load_documents
+from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
+from langchain_community.retrievers import BM25Retriever
+from langchain_classic.retrievers import EnsembleRetriever
 
 load_dotenv()
 
+# ---------------------------------
+# 1. Initialize LLM
+# ---------------------------------
 
+llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0.2,
+    api_key=os.getenv("groq_api")
+)
 
-# load chunk
+# ---------------------------------
+# 2. Load existing chunks
+# ---------------------------------
+
 with open("data/chunks.pkl", "rb") as f:
     loaded_chunks = pickle.load(f)
 
+# ---------------------------------
+# 3. Load Embeddings model
+# ---------------------------------
 
- # Embedding
-def get_embedding():
-    return HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2",
-        model_kwargs={"device": "cpu"},
-        encode_kwargs={"normalize_embeddings": True}
-    )
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2",
+    model_kwargs={"device": "cpu"},
+    encode_kwargs={"normalize_embeddings": True}
+)
 
-# Function CALL
-embeddings = get_embedding()
+# ---------------------------------
+# 4. Load EXISTING FAISS index
+# ---------------------------------
 
+vectorstore = FAISS.load_local(
+    "data/faiss_index",
+    embeddings,
+    allow_dangerous_deserialization=True
+)
 
-# vector store
-vectorstore=FAISS.from_documents(loaded_chunks,embeddings)
-# save vector store
-vectorstore.save_local("data/faiss_index")
+print("FAISS index loaded successfully!")
 
+# ---------------------------------
+# 5. Create BM25 Retriever
+# ---------------------------------
 
+bm25_retriever = BM25Retriever.from_documents(
+    loaded_chunks
+)
 
-#hybrid  retriver
-from langchain_classic.retrievers import EnsembleRetriever
-from langchain_community.retrievers import BM25Retriever
-
-# BM25 Retriever
-bm25_retriever = BM25Retriever.from_documents(loaded_chunks)
 bm25_retriever.k = 5
 
-# FAISS Retriever
+# ---------------------------------
+# 6. Create FAISS Retriever
+# ---------------------------------
+
 faiss_retriever = vectorstore.as_retriever(
-    search_type="similarity",
     search_kwargs={"k": 5}
 )
 
-# Hybrid Retriever
+# ---------------------------------
+# 7. Create Hybrid Retriever
+# ---------------------------------
+
 hybrid_retriever = EnsembleRetriever(
-    retrievers=[bm25_retriever, faiss_retriever],
+    retrievers=[
+        bm25_retriever,
+        faiss_retriever
+    ],
     weights=[0.5, 0.5]
 )
 
+print("Hybrid Retriever ready!")
 
+# ---------------------------------
+# 8. Reusable functions
+# ---------------------------------
+
+def get_hybrid_retriever():
+    return hybrid_retriever
+
+
+def get_embeddings():
+    return embeddings
+
+
+def get_vectorstore():
+    return vectorstore
