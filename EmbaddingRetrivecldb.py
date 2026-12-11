@@ -15,10 +15,21 @@ load_dotenv()
 # 1. Initialize LLM
 # ---------------------------------
 
+import streamlit as st
+import os
+
+groq_api_key = st.secrets.get(
+    "groq_api",
+    os.getenv("groq_api") or os.getenv("GROQ_API_KEY")
+)
+
+if not groq_api_key:
+    raise ValueError("Groq API key is missing. Configure it in Streamlit Secrets.")
+
 llm = ChatGroq(
     model="openai/gpt-oss-20b",
     temperature=0.2,
-    api_key=os.getenv("groq_api")
+    api_key=groq_api_key
 )
 
 # ---------------------------------
