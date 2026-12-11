@@ -234,5 +234,5 @@ workflow.add_edge("rewrite", "retrieve")
 workflow.add_edge("generate", END)
    
 
-
+agentic_rag = workflow.compile()
 

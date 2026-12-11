@@ -6,14 +6,14 @@ import pytesseract
 from PIL import Image
 from io import BytesIO
 
-from LLMconnect import agentic_rag, llm
+from LLMconnect import workflow, llm
 from guardrails.guardrails import (
     validate_input,
     check_medical_scope,
     validate_output
 )
 
-
+agentic_rag = workflow.compile()
 # --------------------------------
 # PAGE CONFIGURATION
 # --------------------------------

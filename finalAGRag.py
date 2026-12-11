@@ -1,12 +1,12 @@
 
-from LLMconnect import agentic_rag, llm
+from LLMconnect import workflow, llm
 
 from guardrails import (
     validate_input,
     check_medical_scope,
     validate_output
 )
-
+agentic_rag = workflow.compile()
 
 def run_chatbot():
 
