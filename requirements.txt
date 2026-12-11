@@ -20,3 +20,5 @@ numpy
 rank-bm25
 langchain-text-splitters
 datasets
+pytesseract
+Pillow
