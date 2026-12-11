@@ -1,50 +1,59 @@
+
+# Core Streamlit
+streamlit
+pandas
+numpy>=1.26
+requests
+python-dotenv>=1.0
+
+# LangChain and LangGraph
 langchain
 langchain-core
 langchain-community
 langchain-openai
 langchain-groq
+langchain-huggingface
+langchain-text-splitters
+langgraph
+
+# Vector databases and retrieval
 chromadb
 faiss-cpu
+rank-bm25
+
+# Document processing and OCR
 pypdf
 pymupdf
 unstructured
-sentence-transformers
-python-dotenv
-tiktoken
-fastapi
-uvicorn
-streamlit
-requests
-pandas
-numpy
-rank-bm25
-langchain-text-splitters
-datasets
 pytesseract
 Pillow
-streamlit
-pytesseract
-Pillow
-langchain
-langchain-community
-langchain-huggingface
+
+# Embeddings and machine learning
 sentence-transformers
-# Python 3.11 recommended (Mithi model requires Python >=3.10)
-# Install PyTorch separately if you need a platform-specific CUDA build.
-numpy>=1.26
-scipy>=1.11
-sounddevice>=0.4.6
-soundfile>=0.12
 torch>=2.4
-faster-whisper>=1.1
-silero-vad>=5.1
-groq>=0.11
-python-dotenv>=1.0
 transformers>=5.0
 safetensors>=0.4
 sentencepiece>=0.2
+scipy>=1.11
+datasets
+
+# LLM integrations
+groq>=0.11
+tiktoken
+
+# Audio processing
+sounddevice>=0.4.6
+soundfile>=0.12
+faster-whisper>=1.1
+silero-vad>=5.1
+
+# Additional language processing
 misaki[en]>=0.9.4
 espeakng-loader>=0.2.4
 phonemizer-fork>=3.3.2
 spacy>=3.8
 num2words>=0.5
+
+# API server
+fastapi
+uvicorn
